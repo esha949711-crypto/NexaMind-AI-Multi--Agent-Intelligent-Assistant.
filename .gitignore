@@ -1,0 +1,39 @@
+
+# ==============================
+# NexaMind AI - Git Ignore
+# ==============================
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# API keys and sensitive files
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Private keys
+*.pem
+*.key
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Jupyter Notebook cache
+.ipynb_checkpoints/
+
+# Logs and temporary files
+*.log
+*.tmp

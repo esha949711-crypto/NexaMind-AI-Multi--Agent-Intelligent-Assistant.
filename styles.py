@@ -526,6 +526,53 @@ def load_css():
 
         }
 
+        /* NexaMind v2 polish */
+        .agent-card {
+            height: 100%;
+            min-height: 168px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .agent-title {
+            line-height: 1.35;
+            min-height: 2.3em;
+        }
+
+        [data-testid="stChatMessage"] pre {
+            border: 1px solid rgba(140, 160, 255, 0.22);
+            border-radius: 12px;
+            background: #0A1222;
+        }
+
+        [data-testid="stChatMessage"] code {
+            color: #C9D5FF;
+        }
+
+        [data-testid="stAlert"] p {
+            color: inherit;
+            line-height: 1.6;
+        }
+
+        section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+            color: #AAB8D2;
+        }
+
+        @media (max-width: 900px) {
+            .hero { padding: 34px 28px; }
+            .hero h1 { letter-spacing: -1.5px; }
+        }
+
+        @media (max-width: 520px) {
+            .hero { padding: 26px 20px; border-radius: 18px; }
+            .hero h1 { font-size: 2.15rem; }
+            .hero-tags { gap: 7px; }
+            .hero-tags span { font-size: 0.68rem; }
+            .agent-card { min-height: 145px; padding: 15px 13px; }
+        }
+
         </style>
         """,
         unsafe_allow_html=True

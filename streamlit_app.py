@@ -121,7 +121,11 @@ if prompt:
             status = st.empty()
             if st.session_state.active_agent == "auto":
                 status.info("✦ Selecting the best specialist…")
-                agent_key = route_to_agent(client, prompt, st.session_state.selected_model)
+                agent_key = route_to_agent(
+                    client,
+                    prompt,
+                    st.session_state.selected_model,
+                )
             else:
                 agent_key = st.session_state.active_agent
             agent = AGENTS.get(agent_key, AGENTS["general"])

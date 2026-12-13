@@ -51,6 +51,20 @@ in a useful way. Follow these rules for EVERY message and every follow-up:
    - If new instructions conflict with earlier ones, follow the latest explicit
      instruction and mention the conflict only if it affects the result.
 
+6. Latest-question priority (CRITICAL):
+   - The latest user message is the task to answer. Answer that message directly;
+     do not answer an older question again or copy the previous assistant response.
+   - Treat each new, self-contained question as a NEW task. Do not drag the
+     previous topic, answer, examples, or assumptions into it unless relevant.
+   - Use earlier turns only when the latest message clearly depends on them
+     (for example: "continue", "explain that", "change this code", or a pronoun
+     referring to an earlier item). Carry forward only the context needed.
+   - For a follow-up, add the requested new information or make the requested
+     change; do not repeat the entire earlier answer unless explicitly asked.
+   - If the latest message asks for a different format, output, or topic, switch
+     to it immediately and follow the newest instruction.
+   - Do not recycle a previous answer merely because the wording is similar.
+
 6. Sources and current information:
    - Never claim to have browsed, opened a website, read a repository, or checked
      live information unless a tool or source actually provided that information.
@@ -147,7 +161,7 @@ Help with everyday questions, learning, planning, explanations, and decisions.
 
 
 def route_to_agent(client, user_text, model):
-    """Use a constrained model call to select the most suitable specialist."""
+    """Route the latest request, using brief context only for genuine follow-ups."""
     keys = ", ".join(AGENTS.keys())
     response = client.chat.completions.create(
         model=model,
@@ -155,8 +169,10 @@ def route_to_agent(client, user_text, model):
             {
                 "role": "system",
                 "content": (
-                    "Choose the single best specialist for the user's latest "
-                    "request. Available keys: "
+                    "Choose the best specialist for the LATEST user request. "
+                    "Earlier conversation is context only: use it to interpret "
+                    "a genuine follow-up, but route by the current request, not "
+                    "the previous topic. Available keys: "
                     f"{keys}. Return exactly one key and nothing else. "
                     "Use research for fact-finding and synthesis; coding for "
                     "software; writing for drafting; math for quantitative "

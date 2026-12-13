@@ -160,27 +160,33 @@ Help with everyday questions, learning, planning, explanations, and decisions.
 }
 
 
-def route_to_agent(client, user_text, model):
-    """Route the latest request, using brief context only for genuine follow-ups."""
+def route_to_agent(client, user_text, model, history=None):
+    """Route the latest request; use prior turns only to resolve follow-ups."""
     keys = ", ".join(AGENTS.keys())
+    route_messages = [
+        {
+            "role": "system",
+            "content": (
+                "Choose the best specialist for the LATEST user request. "
+                "Earlier conversation is context only: use it to interpret "
+                "a genuine follow-up, but route by the current request, not "
+                "the previous topic. Available keys: "
+                f"{keys}. Return exactly one key and nothing else. "
+                "Use research for fact-finding and synthesis; coding for "
+                "software; writing for drafting; math for quantitative "
+                "problems; general for other requests."
+            ),
+        }
+    ]
+    for item in (history or [])[-8:]:
+        role = item.get("role")
+        content = item.get("content")
+        if role in ("user", "assistant") and isinstance(content, str) and content.strip():
+            route_messages.append({"role": role, "content": content})
+    route_messages.append({"role": "user", "content": user_text})
     response = client.chat.completions.create(
         model=model,
-        messages=[
-            {
-                "role": "system",
-                "content": (
-                    "Choose the best specialist for the LATEST user request. "
-                    "Earlier conversation is context only: use it to interpret "
-                    "a genuine follow-up, but route by the current request, not "
-                    "the previous topic. Available keys: "
-                    f"{keys}. Return exactly one key and nothing else. "
-                    "Use research for fact-finding and synthesis; coding for "
-                    "software; writing for drafting; math for quantitative "
-                    "problems; general for other requests."
-                ),
-            },
-            {"role": "user", "content": user_text},
-        ],
+        messages=route_messages,
         temperature=0,
         max_tokens=8,
     )

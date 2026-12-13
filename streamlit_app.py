@@ -125,6 +125,7 @@ if prompt:
                     client,
                     prompt,
                     st.session_state.selected_model,
+                    history=st.session_state.messages[:-1],
                 )
             else:
                 agent_key = st.session_state.active_agent
